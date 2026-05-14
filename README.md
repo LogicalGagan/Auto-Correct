@@ -2,11 +2,99 @@
 
 Lightweight, offline autocorrect for Windows.
 
-AutoCorrect fixes common typing mistakes as you type and stays out of the way in the system tray. It is built to feel fast, local, and simple to use.
+AutoCorrect fixes common typing mistakes as you type and stays out of the way in the system tray. It is designed to feel fast, local, and dependable instead of cloud-heavy or distracting.
+
+## What This Project Is
+
+AutoCorrect is a system-wide Windows typing helper built for people who type quickly and make small mistakes often:
+
+- `teh` instead of `the`
+- `somthing` instead of `something`
+- `wnat` instead of `want`
+
+The goal is simple: make desktop typing feel a little more like phone autocorrect, but without sending your text anywhere and without depending on paid APIs.
+
+## What It Uses
+
+The project is built around a local typo-correction engine using `symspellpy`, plus a lightweight Windows desktop wrapper:
+
+- `symspellpy` for fast spelling suggestions
+- `pynput` for global key listening
+- `pystray` for the tray icon and tray menu
+- `tkinter` for the settings window
+- `Pillow` for icon generation and tray graphics
+
+## How It Works
+
+The app listens for typing system-wide. When you press `Space` or `Enter`, it treats that as the end of a word.
+
+Then it:
+
+1. reads the last typed word from its in-memory buffer
+2. checks whether the app is enabled
+3. sends the word through the local correction engine
+4. if a better correction is found, it erases the old word and types the corrected one
+
+That means correction happens word by word, in real time, without scanning entire documents and without making internet requests.
+
+## Why It Feels Fast
+
+The speed comes from the correction approach.
+
+Instead of comparing a typo against every dictionary word one by one, the underlying engine uses a precomputed delete-based index. That lets it jump quickly to likely matches for misspelled words.
+
+In practice, lookup is designed to behave like near-constant-time dictionary access for common use, which is why SymSpell is widely known for being extremely fast compared with traditional edit-distance spell checking.
+
+Important nuance:
+
+- the full app is not literally `O(1)` end to end in the strict theoretical sense
+- there is still work for indexing, candidate lookup, filtering, and simulated retyping
+- but for typical desktop usage, the correction step is small and fast enough to feel immediate
+
+That is the real reason this project works well as a background utility: it is lightweight enough to react as you type instead of feeling delayed.
+
+## Why This Approach Was Chosen
+
+This project intentionally avoids:
+
+- cloud models
+- paid APIs
+- heavy background inference
+- online dependency for normal usage
+
+That makes it:
+
+1. Lightweight
+Runs as a small local background utility instead of a heavy assistant.
+
+2. Fast
+Uses a local correction engine tuned for instant word-by-word fixes.
+
+3. Offline
+No cloud calls, no API bills, no internet required.
+
+4. System-wide
+Designed for everyday Windows typing, not just one editor or browser tab.
+
+5. User-controlled
+You can tune ignored words, custom replacements, startup behavior, and live settings from the tray app.
+
+## Features
+
+- real-time correction on `Space` and `Enter`
+- system-wide Windows listener
+- offline local correction
+- tray icon controls
+- branded settings window
+- ignored words list
+- custom replacements
+- startup control
+- settings import and export
+- live preview tab
 
 ## Quick Install
 
-For normal users, this is the only path that matters:
+For normal users, this is the path that matters:
 
 1. Open the repository on GitHub
 2. Click `Releases`
@@ -55,36 +143,6 @@ To run it again:
 If a desktop shortcut was created during install, the user can also start it from there.
 
 If `Launch at startup` is enabled, it will also come back automatically the next time the user signs into Windows.
-
-## Why It Feels Good To Use
-
-1. Lightweight
-Runs as a small local background utility instead of a heavy assistant.
-
-2. Fast
-Uses a local correction engine tuned for instant word-by-word fixes.
-
-3. Offline
-No cloud calls, no API bills, no internet required.
-
-4. System-wide
-Designed for everyday Windows typing, not just one editor or browser tab.
-
-5. User-controlled
-You can tune ignored words, custom replacements, startup behavior, and live settings from the tray app.
-
-## Features
-
-- real-time correction on `Space` and `Enter`
-- system-wide Windows listener
-- offline local correction
-- tray icon controls
-- branded settings window
-- ignored words list
-- custom replacements
-- startup control
-- settings import and export
-- live preview tab
 
 ## Trust And Privacy
 
