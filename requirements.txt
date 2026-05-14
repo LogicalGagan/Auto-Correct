@@ -1,0 +1,7 @@
+symspellpy
+pynput
+pyperclip
+pystray
+Pillow
+setuptools
+pyinstaller

@@ -1,0 +1,5 @@
+APP_NAME = "AutoCorrect"
+APP_VERSION = "0.1.0"
+APP_DESCRIPTION = "Offline system-wide typo correction for Windows."
+APP_AUTHOR = "LogicalGagan"
+APP_REPOSITORY = "https://github.com/LogicalGagan/Auto-Correct"
