@@ -1,15 +1,23 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_data_files
 
 project_root = Path(SPECPATH)
 icon_path = project_root / "assets" / "app-icon.ico"
+symspell_datas = collect_data_files(
+    "symspellpy",
+    includes=[
+        "frequency_dictionary_en_82_765.txt",
+        "frequency_bigramdictionary_en_243_342.txt",
+    ],
+)
 
 analysis = Analysis(
     ["main.py"],
     pathex=[str(project_root)],
     binaries=[],
-    datas=[],
+    datas=symspell_datas,
     hiddenimports=["PIL", "PIL._tkinter_finder", "pystray._win32"],
     hookspath=[],
     hooksconfig={},

@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 from symspellpy import SymSpell, Verbosity
 import symspellpy
@@ -28,11 +29,22 @@ MIN_AUTOCORRECT_LENGTH = 4
 
 
 def _resolve_dictionary_path(filename: str) -> Path:
+    candidates = []
+
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        candidates.append(Path(sys._MEIPASS) / "symspellpy" / filename)
+
     package_dir = Path(symspellpy.__file__).resolve().parent
-    candidate = package_dir / filename
-    if not candidate.exists():
-        raise FileNotFoundError(f"Could not find SymSpell dictionary: {candidate}")
-    return candidate
+    candidates.append(package_dir / filename)
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    searched = ", ".join(str(path) for path in candidates)
+    raise FileNotFoundError(
+        f"Could not find SymSpell dictionary. Searched: {searched}"
+    )
 
 
 sym_spell = SymSpell(max_dictionary_edit_distance=2, prefix_length=7)
