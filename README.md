@@ -1,20 +1,62 @@
 # AutoCorrect
 
-Lightweight, offline autocorrect for Windows that works where you already type.
+Lightweight, offline autocorrect for Windows.
 
-AutoCorrect watches the last word you typed and fixes common mistakes the moment you press `Space` or `Enter`. It is designed to feel fast, local, and dependable instead of cloud-heavy or distracting.
+AutoCorrect fixes common typing mistakes as you type and stays out of the way in the system tray. It is built to feel fast, local, and simple to use.
 
-## Why This Exists
+## Quick Install
 
-Desktop typing still feels behind phone typing. Fast typists make small mistakes all day:
+For normal users, this is the only path that matters:
 
-- transposed letters like `teh`
-- missing letters like `somthing`
-- rushed words like `wnat`
+1. Open the repository on GitHub
+2. Click `Releases`
+3. Download the latest installer, such as `AutoCorrect-Setup.exe`
+4. Run the installer
+5. Launch AutoCorrect from the installer finish screen, Start Menu, or desktop shortcut
 
-AutoCorrect is built to smooth those out across Windows apps without sending anything to the internet and without depending on paid APIs.
+After that, AutoCorrect runs from the Windows system tray and you can turn it on or off from there.
 
-## What Makes It Useful
+## How To Use
+
+Once AutoCorrect is running:
+
+1. Type normally in Windows apps
+2. Press `Space` or `Enter`
+3. AutoCorrect fixes the last word when it recognizes a common typo
+
+Use the tray icon to:
+
+- turn autocorrect on or off
+- open settings
+- enable launch at startup
+- quit the app
+
+## If The Tray Icon Is Missing
+
+Windows often hides tray icons by default. If you do not see AutoCorrect right away:
+
+1. Look at the bottom-right corner of the taskbar near the clock
+2. Click the small `^` arrow to open hidden tray icons
+3. Find the AutoCorrect icon there
+4. Right-click it to open the menu
+
+If you want it visible all the time, pin it from the Windows tray settings.
+
+## If The User Quit The App
+
+If someone clicks `Quit`, AutoCorrect fully closes and stops correcting until it is launched again.
+
+To run it again:
+
+1. Open the Windows Start Menu
+2. Search for `AutoCorrect`
+3. Click the app to start it again
+
+If a desktop shortcut was created during install, the user can also start it from there.
+
+If `Launch at startup` is enabled, it will also come back automatically the next time the user signs into Windows.
+
+## Why It Feels Good To Use
 
 1. Lightweight
 Runs as a small local background utility instead of a heavy assistant.
@@ -31,28 +73,56 @@ Designed for everyday Windows typing, not just one editor or browser tab.
 5. User-controlled
 You can tune ignored words, custom replacements, startup behavior, and live settings from the tray app.
 
-## What It Does
+## Features
 
-- Corrects the last typed word in real time
-- Works with a global keyboard listener
-- Runs fully offline
-- Stores user settings locally in `%LOCALAPPDATA%\AutoCorrect\settings.json`
-- Includes a tray icon and branded settings window
-- Supports ignored words and custom typo rules
-- Supports settings import and export
-- Includes a live preview tab so users can test corrections safely
+- real-time correction on `Space` and `Enter`
+- system-wide Windows listener
+- offline local correction
+- tray icon controls
+- branded settings window
+- ignored words list
+- custom replacements
+- startup control
+- settings import and export
+- live preview tab
 
-## Screens And Feel
+## Trust And Privacy
 
-The app includes:
+- no telemetry
+- no paid API dependency
+- no internet requirement
+- local settings only
+- local correction only
 
-- a sky-blue tray icon
-- a polished settings window
-- live status cards
-- startup controls
-- a word-rules editor
-- a preview panel
-- an About tab for release info and support paths
+## Current Limitations
+
+- It fixes typos, not full sentence meaning
+- Wrong-but-valid words can still slip through
+- Protected or elevated apps may block simulated typing
+- Very short words are corrected conservatively to avoid false positives
+
+## For Developers
+
+If you want to run from source:
+
+```powershell
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
+
+Build the standalone app:
+
+```powershell
+.\build.ps1
+```
+
+Build the installer:
+
+1. Build the standalone exe with `.\build.ps1`
+2. Open `installer.iss` in Inno Setup
+3. Compile the installer
 
 ## Project Layout
 
@@ -66,103 +136,9 @@ The app includes:
 - `AutoCorrect.spec`: PyInstaller spec
 - `installer.iss`: Inno Setup installer script
 
-## Local Development
-
-```powershell
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python main.py
-```
-
-## Settings
-
-Settings are stored here:
-
-```text
-%LOCALAPPDATA%\AutoCorrect\settings.json
-```
-
-Example:
-
-```json
-{
-  "enabled": true,
-  "launch_at_startup": false,
-  "ignored_words": [
-    "codex",
-    "thinkpad"
-  ],
-  "custom_replacements": {
-    "teh": "the",
-    "nad": "and"
-  }
-}
-```
-
-## Build The Standalone App
-
-From the project folder:
-
-```powershell
-.\build.ps1
-```
-
-This will:
-
-- generate the app icon into `assets/`
-- install the required Python dependencies into the local venv
-- install `pyinstaller`
-- build `dist\AutoCorrect.exe`
-
-For a clean rebuild:
-
-```powershell
-.\build.ps1 -Clean
-```
-
-## Build The Windows Installer
-
-1. Build the standalone exe with `.\build.ps1`
-2. Open `installer.iss` in Inno Setup
-3. Compile the installer
-4. Find the output under `dist\installer`
-
-## Trust And Privacy
-
-- No telemetry
-- No paid API dependency
-- No internet requirement
-- Local settings only
-- Local correction only
-
-## Current Limitations
-
-- It fixes typos, not full sentence meaning
-- Wrong-but-valid words can still slip through
-- Protected or elevated apps may block simulated typing
-- Very short words are corrected conservatively to avoid false positives
-
 ## Contributing
 
 Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Good contributions for this project:
-
-- better Windows compatibility
-- packaging and installer polish
-- safer correction heuristics
-- UI and settings improvements
-- testing across more real-world apps
-
-## Open Source Release Checklist
-
-Before cutting a public release:
-
-- verify `dist\AutoCorrect.exe` on a clean Windows machine
-- compile and test the installer
-- update the version in `app_info.py`
-- tag the release in GitHub
 
 ## License
 
